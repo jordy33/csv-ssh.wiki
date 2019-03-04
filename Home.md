@@ -34,3 +34,8 @@ mysqlimport --ignore-lines=1 \
             -p jetvan \
              /var/lib/mysql-files/csv.csv
 ```
+
+```
+ SET @i=0;   
+update csv set id=(@i:=@i+1);
+```
