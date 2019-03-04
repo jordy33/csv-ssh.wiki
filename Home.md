@@ -34,8 +34,15 @@ mysqlimport --ignore-lines=1 \
             -p jetvan \
              /var/lib/mysql-files/csv.csv
 ```
-
+Add index
 ```
- SET @i=0;   
+SET @i=0;   
 update csv set id=(@i:=@i+1);
+```
+Output
+```
+SELECT * INTO OUTFILE '/var/lib/mysql-files/table.csv'
+FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
+LINES TERMINATED BY '\n'
+FROM csv;
 ```
